@@ -1,11 +1,11 @@
 :root {
-  --bg-dark: #0f172a;
-  --bg-card: rgba(30, 41, 59, 0.7);
-  --primary: #6366f1;
-  --primary-hover: #4f46e5;
-  --text-light: #f8fafc;
-  --text-muted: #94a3b8;
-  --border: rgba(255, 255, 255, 0.1);
+  --bg-dark: #fdfcf8; /* Warm attractive cream background */
+  --bg-card: rgba(255, 255, 255, 0.7); /* Light translucent card */
+  --primary: #d97a61; /* Warm terracotta gradient accent */
+  --primary-hover: #c46445;
+  --text-light: #2c2923; /* Dark espresso for readability */
+  --text-muted: #736d62; 
+  --border: rgba(0, 0, 0, 0.08); /* Soft thin borders */
   --success: #10b981;
   --warning: #f59e0b;
   --danger: #ef4444;
@@ -24,8 +24,8 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background-image: radial-gradient(circle at top right, rgba(99, 102, 241, 0.15), transparent 40%),
-                    radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.1), transparent 40%);
+  background-image: radial-gradient(circle at top right, rgba(217, 122, 97, 0.15), transparent 50%),
+                    radial-gradient(circle at bottom left, rgba(234, 187, 137, 0.2), transparent 50%);
   background-attachment: fixed;
 }
 
@@ -38,11 +38,11 @@ body {
 /* Glassmorphism utility */
 .glass {
   background: var(--bg-card);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--border);
   border-radius: 16px;
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 10px 40px rgba(180, 170, 150, 0.25);
 }
 
 /* Layout */
@@ -69,7 +69,7 @@ body {
 input, textarea, select {
   width: 100%;
   padding: 0.75rem 1rem;
-  background: rgba(15, 23, 42, 0.6);
+  background: rgba(255, 255, 255, 0.8);
   border: 1px solid var(--border);
   border-radius: 8px;
   color: var(--text-light);
@@ -116,7 +116,7 @@ button {
 }
 
 .btn-outline:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(0, 0, 0, 0.05);
 }
 
 .btn-danger {
@@ -149,7 +149,7 @@ button {
   font-weight: 700;
   margin-bottom: 0.5rem;
   text-align: center;
-  background: linear-gradient(to right, #fff, #94a3b8);
+  background: linear-gradient(to right, var(--primary), #c46445);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -269,7 +269,7 @@ button {
 }
 
 .icon-btn:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(0, 0, 0, 0.05);
   color: var(--text-light);
 }
 
