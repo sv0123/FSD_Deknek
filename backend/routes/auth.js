@@ -25,7 +25,7 @@ router.post('/register', async (req, res) => {
     const payload = { userId: user._id };
     const token = jwt.sign(payload, JWT_SECRET, { expiresIn: '1d' });
 
-    res.cookie('token', token, { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'strict' });
+    res.cookie('token', token, { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax' });
     res.status(201).json({ message: 'Registered successfully', user: { id: user._id, name: user.name, email: user.email } });
   } catch (err) {
     console.error(err);
@@ -51,7 +51,7 @@ router.post('/login', async (req, res) => {
     const payload = { userId: user._id };
     const token = jwt.sign(payload, JWT_SECRET, { expiresIn: '1d' });
 
-    res.cookie('token', token, { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'strict' });
+    res.cookie('token', token, { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax' });
     res.json({ message: 'Logged in successfully', user: { id: user._id, name: user.name, email: user.email } });
   } catch (err) {
     console.error(err);
@@ -61,7 +61,7 @@ router.post('/login', async (req, res) => {
 
 
 router.post('/logout', (req, res) => {
-  res.clearCookie('token');
+  res.clearCookie('token', { sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax', secure: process.env.NODE_ENV === 'production' });
   res.json({ message: 'Logged out successfully' });
 });
 
